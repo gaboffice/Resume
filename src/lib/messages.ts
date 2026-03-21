@@ -5,8 +5,7 @@ import type { EnrichedProject, ProcessStep, ProjectFrontmatter } from '@/lib/typ
 const pt = {
   home: {
     hero: {
-      subtitle:
-        'Desenvolvimento web · Front-end · Análise e Desenvolvimento de Sistemas (FMU)',
+      subtitle: 'Desenvolvimento web · Front-end',
     },
     about: {
       title: 'Sobre',
@@ -209,8 +208,7 @@ const pt = {
 const en = {
   home: {
     hero: {
-      subtitle:
-        'Web development · Front-end · Systems Analysis & Development (FMU)',
+      subtitle: 'Web development · Front-end',
     },
     about: {
       title: 'About',

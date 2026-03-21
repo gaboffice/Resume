@@ -36,7 +36,7 @@ export async function Hero({
 
         <div className="relative z-10 flex w-full max-w-full flex-1 flex-col items-center justify-center gap-5 px-2 py-6 text-center sm:px-4 md:gap-6 md:py-8">
           <h1 className="max-w-5xl text-4xl leading-tight md:text-7xl lg:text-8xl">
-            Gabriel de Oliveira Silva
+            Gabo
           </h1>
           <p className="text-background/85 max-w-xl text-base md:text-lg lg:text-xl">
             {subtitle}

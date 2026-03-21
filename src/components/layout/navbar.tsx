@@ -142,7 +142,7 @@ export const Navbar = ({
             </button>
           </div>
           <div className="md:order-1" onClick={() => setIsMenuOpen(false)}>
-            <Logo />
+            <Logo isMenuOpen={isMenuOpen} />
           </div>
 
           <AnimatePresence mode="wait">
