@@ -54,9 +54,9 @@ const Footer = ({ className }: { className?: string }) => {
 
   return (
     <footer className={cn('shrink-0 bg-background', className)}>
-      <section className="pt-2 pb-8 md:pt-3 md:pb-10 lg:pb-12">
+      <section className="h-full pt-2 pb-0 md:pt-3">
         <div className="site-frame-gutter-x mb-4 md:mb-5">
-          <div className="mx-auto max-w-7xl rounded-lg border border-background/20 bg-foreground p-6 text-background shadow-lg sm:p-8 md:p-12">
+          <div className="mx-auto w-full max-w-full rounded-lg border border-background/20 bg-foreground p-6 text-background shadow-lg sm:p-8 md:p-12">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
               <div className="lg:col-span-1">
                 <div className="mb-4 flex items-center gap-4">

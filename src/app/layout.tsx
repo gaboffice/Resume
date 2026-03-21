@@ -95,7 +95,7 @@ export default async function RootLayout({
     <html lang={locale === 'en' ? 'en' : 'pt-BR'} suppressHydrationWarning>
       <body
         className={cn(
-          'flex min-h-screen flex-col antialiased',
+          'flex h-fit min-h-screen flex-col antialiased',
           inter.variable,
           instrumentSerif.variable,
         )}
