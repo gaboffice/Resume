@@ -181,6 +181,10 @@
   .hero-padding {
     @apply pt-28.75 pb-18.75 md:pt-36 md:pb-26 lg:pt-41.25 lg:pb-31.25;
   }
+  /** Moldura branca lateral — alinhar hero e footer */
+  .site-frame-gutter-x {
+    @apply mx-4 md:mx-5;
+  }
 }
 
 @layer components {

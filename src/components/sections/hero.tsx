@@ -21,52 +21,58 @@ export async function Hero({
   const heroProjects = allProjects
     .slice(0, 4)
     .map((p) => localizeEnrichedProject(p, locale));
+  const cardShell =
+    'aspect-[438/290] w-full min-h-0 shrink-0 overflow-hidden rounded-lg';
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col pt-0 pb-0">
+    <div className="flex min-h-0 flex-1 flex-col">
       <section
         className={cn(
-          'max relative m-4 mb-0! flex min-h-[min(100dvh,640px)] flex-1 flex-col items-center justify-center overflow-hidden rounded-2xl p-4 pb-3 md:m-5 md:min-h-[min(100dvh,960px)] md:p-5 md:pb-4',
+          'site-frame-gutter-x relative mt-4 mb-0 flex min-h-[min(100dvh,36rem)] flex-1 flex-col items-center justify-center overflow-hidden rounded-2xl p-4 pb-3 md:mt-5 md:min-h-[min(100dvh,52rem)] md:p-5 md:pb-4',
           'bg-foreground text-background',
         )}
       >
         <AnimatedBackground className="absolute inset-0 h-full w-full object-cover opacity-50 dark:opacity-100 dark:invert" projectId="0LAbEmh570lz56FzSfFp"/>
 
-        <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-5 px-4 py-6 text-center md:gap-6 md:py-8">
+        <div className="relative z-10 flex w-full max-w-full flex-1 flex-col items-center justify-center gap-5 px-2 py-6 text-center sm:px-4 md:gap-6 md:py-8">
           <h1 className="max-w-5xl text-4xl leading-tight md:text-7xl lg:text-8xl">
             Gabriel de Oliveira Silva
           </h1>
-          <p className="text-background/85 max-w-xl text-lg md:text-xl">
+          <p className="text-background/85 max-w-xl text-base md:text-lg lg:text-xl">
             {subtitle}
           </p>
         </div>
 
-        <div className="hidden gap-6 p-6 [@media(min-width:1920px)]:grid [@media(min-width:1920px)]:grid-cols-4">
-          {heroProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              showName={false}
-              className="h-[290px] w-[438px]"
-            />
-          ))}
+        <div className="mt-auto hidden w-full max-w-full flex-1 flex-col justify-end xl:flex">
+          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4 xl:gap-6">
+            {heroProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                showName={false}
+                className={cardShell}
+              />
+            ))}
+          </div>
         </div>
 
         <Carousel
           opts={{
             align: 'start',
+            containScroll: 'trimSnaps',
           }}
-          className="flex w-full cursor-grab justify-center pb-1 [@media(min-width:1920px)]:hidden"
+          className="mt-auto w-full max-w-full cursor-grab pb-1 xl:hidden"
         >
-          <CarouselContent className="">
+          <CarouselContent className="-ml-3 sm:-ml-4 md:-ml-5">
             {heroProjects.map((project) => (
               <CarouselItem
                 key={project.id}
-                className="basis-[1/4] pl-5 first:pl-0 md:pl-6"
+                className="min-w-0 basis-[min(100%,20rem)] pl-3 sm:basis-1/2 sm:pl-4 md:basis-[42%] md:pl-5 lg:basis-1/3"
               >
                 <ProjectCard
                   project={project}
                   showName={false}
-                  className="h-[292px] w-[397px] md:h-[290px] md:w-[438px]"
+                  className={cardShell}
                 />
               </CarouselItem>
             ))}
