@@ -1,6 +1,6 @@
 export type Locale = 'pt' | 'en';
 
-export const DEFAULT_LOCALE: Locale = 'pt';
+export const DEFAULT_LOCALE: Locale = 'en';
 
 export type NavItem = { label: string; href: string };
 
