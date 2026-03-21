@@ -12,12 +12,15 @@ interface ProjectCardProps {
    */
   showName?: boolean;
   className?: string;
+  /** Replaces default `inset-0` on the logo overlay (e.g. fine-tuned offsets per layout). */
+  logoOverlayClassName?: string;
 }
 
 export function ProjectCard({
   project,
   showName = true,
   className,
+  logoOverlayClassName,
 }: ProjectCardProps) {
   const {
     Logo,
@@ -52,7 +55,12 @@ export function ProjectCard({
         <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/3" />
         {/* Project logo overlay */}
         {!hideLogoOverlay && (
-          <div className="absolute inset-0 flex items-center justify-center transition-all delay-50 duration-1000 ease-out group-hover:scale-80">
+          <div
+            className={cn(
+              'absolute flex items-center justify-center transition-all delay-50 duration-1000 ease-out group-hover:scale-80',
+              logoOverlayClassName ?? 'inset-0',
+            )}
+          >
             <Logo
               className={cn(
                 'flex h-24 text-white',

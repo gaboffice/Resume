@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import { compileMDX } from 'next-mdx-remote/rsc';
 
-import { Cta } from '@/components/sections/cta';
 import { Process } from '@/components/sections/process';
 import { ProjectGallery } from '@/components/sections/project-gallery';
 import { ProjectHero } from '@/components/sections/project-hero';
@@ -51,7 +50,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <ProjectHero title={frontmatter.name} image={heroImage} />
+      <ProjectHero
+        title={frontmatter.heroTitle ?? frontmatter.name}
+        image={heroImage}
+        titleClassName={frontmatter.heroTitleClassName}
+      />
 
       <ProjectOverview
         title={t('project.overviewTitle')}
@@ -80,8 +83,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {galleryImages.length >= 4 && (
         <ProjectGallery images={galleryImages.slice(2, 4)} />
       )}
-
-      <Cta />
     </>
   );
 }

@@ -55,6 +55,7 @@ const pt = {
     title: 'Projetos',
     tabAll: 'Todos',
     tabWeb: 'Desenvolvimento web',
+    tabUi: 'Design de interface',
   },
   project: {
     overviewTitle: 'Visão geral',
@@ -65,6 +66,7 @@ const pt = {
     metaArea: 'Área',
     categories: {
       'web-development': 'Desenvolvimento web',
+      'ui-design': 'Design de interface',
       'logo-design': 'Logo',
       'brand-identity': 'Identidade visual',
       'icon-design': 'Ícones',
@@ -270,6 +272,7 @@ const en = {
     title: 'Projects',
     tabAll: 'All',
     tabWeb: 'Web development',
+    tabUi: 'UI Design',
   },
   project: {
     overviewTitle: 'Overview',
@@ -280,6 +283,7 @@ const en = {
     metaArea: 'Area',
     categories: {
       'web-development': 'Web development',
+      'ui-design': 'Web Design',
       'logo-design': 'Logo',
       'brand-identity': 'Brand identity',
       'icon-design': 'Icons',
@@ -482,6 +486,7 @@ export function localizeProjectFrontmatter(
   return {
     ...fm,
     name: p.name ?? fm.name,
+    heroTitle: p.heroTitle ?? fm.heroTitle,
     title: p.title ?? fm.title,
     description: p.description ?? fm.description,
     industry: p.industry ?? fm.industry,
@@ -498,6 +503,7 @@ const projectEn: Record<
   string,
   {
     name?: string;
+    heroTitle?: string;
     title?: string;
     description?: string;
     industry?: string;
@@ -508,25 +514,27 @@ const projectEn: Record<
 > = {
   mikescales: {
     name: 'MikeScales',
-    title: 'Landing page with identity and testimonials.',
+    heroTitle: 'MikeScales',
+    title: 'Admin panels and interface flows.',
     description:
-      'Landing page with layout defined in Figma, web implementation, and a testimonials section to strengthen product credibility.',
-    industry: 'Landing page',
+      'Administrative UI with focus on data layout, usage flows, and visual consistency.',
+    industry: 'Landing Page',
+    date: '2026',
     process: [
       {
         title: 'Context',
         description:
-          'Project focused on presenting the product clearly and highlighting social proof through testimonials.',
+          'Admin-focused flows and data-dense screens with clear hierarchy.',
       },
       {
-        title: 'Design & implementation',
+        title: 'UI design',
         description:
-          'Workflow from Figma with attention to visual hierarchy, typography, and responsiveness.',
+          'Component patterns, states, and handoff aligned with implementation.',
       },
       {
         title: 'Outcome',
         description:
-          'Functional page aligned with the brand, ready for promotion and user testing.',
+          'Panels ready for day-to-day operations and stakeholder review.',
       },
     ],
     imageAlts: [

@@ -6,14 +6,20 @@ import { cn } from '@/lib/utils';
 interface ProjectHeroProps {
   title: string;
   image: ProjectImage;
+  titleClassName?: string;
 }
 
-export function ProjectHero({ title, image }: ProjectHeroProps) {
+export function ProjectHero({ title, image, titleClassName }: ProjectHeroProps) {
   return (
     <section
       className={cn('hero-padding space-y-18 md:space-y-20 lg:space-y-26')}
     >
-      <h1 className="container text-center text-5xl md:text-6xl lg:text-7xl">
+      <h1
+        className={cn(
+          'container text-center text-5xl md:text-6xl lg:text-7xl',
+          titleClassName,
+        )}
+      >
         {title}
       </h1>
       <div className="bigger-container">

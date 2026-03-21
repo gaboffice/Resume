@@ -16,6 +16,7 @@ export default async function ProjectsPage() {
   const categories = [
     { value: 'all', label: t('projectsPage.tabAll') },
     { value: 'web-development', label: t('projectsPage.tabWeb') },
+    { value: 'ui-design', label: t('projectsPage.tabUi') },
   ];
 
   return (

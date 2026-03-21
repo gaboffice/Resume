@@ -16,7 +16,8 @@ export type ProjectCategory =
   | 'logo-design'
   | 'brand-identity'
   | 'icon-design'
-  | 'web-development';
+  | 'web-development'
+  | 'ui-design';
 
 export interface ProcessStep {
   title: string;
@@ -26,6 +27,10 @@ export interface ProcessStep {
 export interface ProjectFrontmatter {
   id: string;
   name: string;
+  /** Título do hero (ex.: OPER); se omitido, usa `name`. */
+  heroTitle?: string;
+  /** Classes Tailwind opcionais no `<h1>` do hero do projeto. */
+  heroTitleClassName?: string;
   slug: string;
   logo: string;
   category: ProjectCategory;
