@@ -79,6 +79,18 @@ const pt = {
     featuredTitle: 'Projetos em destaque',
     processServicePrefix: 'Processo',
   },
+  skillsPage: {
+    title: 'Habilidades',
+    subtitle:
+      'Stack e ferramentas do dia a dia — do protótipo à entrega, com foco em front-end e produto.',
+    level: 'Nível de uso',
+    cat: {
+      frontend: 'Front-end',
+      design: 'Design',
+      backend: 'Back-end',
+      tools: 'Ferramentas',
+    },
+  },
   serviceCard: {
     view: 'Ver',
   },
@@ -281,6 +293,18 @@ const en = {
     whatYouGet: "What's included",
     featuredTitle: 'Featured projects',
     processServicePrefix: 'Process',
+  },
+  skillsPage: {
+    title: 'Skills',
+    subtitle:
+      'Day-to-day stack and tools — from prototype to delivery, with a front-end and product focus.',
+    level: 'Proficiency',
+    cat: {
+      frontend: 'Front-end',
+      design: 'Design',
+      backend: 'Back-end',
+      tools: 'Tools',
+    },
   },
   serviceCard: {
     view: 'View',

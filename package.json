@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "lint:fix": "eslint --fix"
+    "lint:fix": "eslint --fix",
+    "shadcn:add": "bash scripts/shadcn-blocks-add.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
