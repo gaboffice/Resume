@@ -64,23 +64,37 @@ export async function Hero({
           className="mt-auto w-full max-w-full cursor-grab pb-1 xl:hidden"
         >
           <CarouselContent className="-ml-3 sm:-ml-4 md:-ml-5">
-            {heroProjects.map((project, index) => (
-              <CarouselItem
-                key={project.id}
-                className="min-w-0 basis-[min(100%,20rem)] pl-3 sm:basis-1/2 sm:pl-4 md:basis-[42%] md:pl-5 lg:basis-1/3"
-              >
-                <ProjectCard
-                  project={project}
-                  showName={false}
-                  className={cardShell}
-                  logoOverlayClassName={
-                    index === 0
-                      ? 'left-[61px] top-[5px] right-0 bottom-0'
-                      : undefined
-                  }
-                />
-              </CarouselItem>
-            ))}
+            {heroProjects.map((project, index) => {
+              const [first, second] = heroProjects;
+              const logoOverride =
+                index === 0 && second
+                  ? second.Logo
+                  : index === 1 && first
+                    ? first.Logo
+                    : undefined;
+
+              return (
+                <CarouselItem
+                  key={project.id}
+                  className="min-w-0 basis-[min(100%,20rem)] pl-3 sm:basis-1/2 sm:pl-4 md:basis-[42%] md:pl-5 lg:basis-1/3"
+                >
+                  <ProjectCard
+                    project={project}
+                    showName={false}
+                    className={cardShell}
+                    logoOverride={logoOverride}
+                    logoOverlayClassName={
+                      index === 1
+                        ? 'left-[61px] top-[5px] right-0 bottom-0'
+                        : undefined
+                    }
+                    imageClassName={
+                      index === 0 ? 'translate-y-2 md:translate-y-3' : undefined
+                    }
+                  />
+                </CarouselItem>
+              );
+            })}
           </CarouselContent>
         </Carousel>
       </section>

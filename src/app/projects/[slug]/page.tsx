@@ -54,6 +54,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         title={frontmatter.heroTitle ?? frontmatter.name}
         image={heroImage}
         titleClassName={frontmatter.heroTitleClassName}
+        imageScrollable={frontmatter.heroImageScrollable}
+        imageIntrinsicWidth={frontmatter.heroImageWidth}
+        imageIntrinsicHeight={frontmatter.heroImageHeight}
       />
 
       <ProjectOverview

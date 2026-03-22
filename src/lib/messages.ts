@@ -538,7 +538,7 @@ const projectEn: Record<
       },
     ],
     imageAlts: [
-      'MikeScales — overview',
+      'MikeScales — Streamline home (Figma export)',
       'MikeScales — detail 1',
       'MikeScales — detail 2',
       'MikeScales — detail 3',

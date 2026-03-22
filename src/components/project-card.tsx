@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { EnrichedProject } from '@/lib/types';
+import { EnrichedProject, LogoComponent } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 interface ProjectCardProps {
@@ -14,6 +14,10 @@ interface ProjectCardProps {
   className?: string;
   /** Replaces default `inset-0` on the logo overlay (e.g. fine-tuned offsets per layout). */
   logoOverlayClassName?: string;
+  /** Troca o componente de logo (ex.: carrossel do hero). */
+  logoOverride?: LogoComponent;
+  /** Classes extra na imagem (ex.: `translate-y`, `object-position`). */
+  imageClassName?: string;
 }
 
 export function ProjectCard({
@@ -21,9 +25,11 @@ export function ProjectCard({
   showName = true,
   className,
   logoOverlayClassName,
+  logoOverride,
+  imageClassName: imageClassNameProp,
 }: ProjectCardProps) {
   const {
-    Logo,
+    Logo: ProjectLogo,
     images,
     name,
     slug,
@@ -31,6 +37,7 @@ export function ProjectCard({
     imageClassName,
     hideLogoOverlay,
   } = project;
+  const Logo = logoOverride ?? ProjectLogo;
   const primaryImage = images[0]; // Use first image
 
   return (
@@ -46,6 +53,7 @@ export function ProjectCard({
           className={cn(
             'object-cover transition-all duration-500 ease-out group-hover:scale-110',
             imageClassName,
+            imageClassNameProp,
             !hideLogoOverlay && 'group-hover:blur-[5px]',
           )}
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

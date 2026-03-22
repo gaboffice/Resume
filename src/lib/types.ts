@@ -31,6 +31,13 @@ export interface ProjectFrontmatter {
   heroTitle?: string;
   /** Classes Tailwind opcionais no `<h1>` do hero do projeto. */
   heroTitleClassName?: string;
+  /**
+   * Hero com imagem alta (ex.: export Figma) dentro de área de altura fixa + scroll vertical.
+   * Use com `heroImageWidth` / `heroImageHeight` iguais ao PNG exportado.
+   */
+  heroImageScrollable?: boolean;
+  heroImageWidth?: number;
+  heroImageHeight?: number;
   slug: string;
   logo: string;
   category: ProjectCategory;
